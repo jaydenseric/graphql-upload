@@ -39,11 +39,8 @@ export class Upload {
   file?: FileUpload;
 }
 
-export function graphqlUploadExpress(
-  uploadOptions?: UploadOptions
-): RequestHandler;
+export function graphqlUploadExpress(uploadOptions?: UploadOptions): RequestHandler;
 
-export function graphqlUploadKoa<
-  StateT = DefaultState,
-  ContextT = DefaultContext
->(uploadOptions?: UploadOptions): Middleware<StateT, ContextT>;
+export function graphqlUploadKoa<StateT = DefaultState, ContextT = DefaultContext>(
+  uploadOptions?: UploadOptions
+): Middleware<StateT, ContextT>;
