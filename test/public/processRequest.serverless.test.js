@@ -2,7 +2,7 @@
 
 const { ok, strictEqual, rejects } = require("node:assert");
 const { describe, it } = require("node:test");
-const { Readable } = require("node:stream");
+const { getDefaultHighWaterMark, Readable } = require("node:stream");
 const { Upload, processRequest } = require("../..");
 const encodeFormData = require("../encodeFormData");
 const streamToString = require("../streamToString");
@@ -181,7 +181,7 @@ describe("processRequest serverless", () => {
 
             ok(stream instanceof Readable);
             strictEqual(stream.readableEncoding, null);
-            strictEqual(stream.readableHighWaterMark, 65536);
+            strictEqual(stream.readableHighWaterMark, getDefaultHighWaterMark(false));
             strictEqual(await streamToString(stream), "a");
         });
 
@@ -215,7 +215,7 @@ describe("processRequest serverless", () => {
 
             ok(stream instanceof Readable);
             strictEqual(stream.readableEncoding, null);
-            strictEqual(stream.readableHighWaterMark, 65536);
+            strictEqual(stream.readableHighWaterMark, getDefaultHighWaterMark(false));
             strictEqual(await streamToString(stream), "a");
         });
 
@@ -250,7 +250,7 @@ describe("processRequest serverless", () => {
 
             ok(stream instanceof Readable);
             strictEqual(stream.readableEncoding, null);
-            strictEqual(stream.readableHighWaterMark, 65536);
+            strictEqual(stream.readableHighWaterMark, getDefaultHighWaterMark(false));
             strictEqual(await streamToString(stream), "a");
         });
 
@@ -285,7 +285,7 @@ describe("processRequest serverless", () => {
 
             ok(stream instanceof Readable);
             strictEqual(stream.readableEncoding, null);
-            strictEqual(stream.readableHighWaterMark, 65536);
+            strictEqual(stream.readableHighWaterMark, getDefaultHighWaterMark(false));
             strictEqual(await streamToString(stream), "a");
         });
     });

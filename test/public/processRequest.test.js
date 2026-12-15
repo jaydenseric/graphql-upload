@@ -1,7 +1,7 @@
 const { ok, strictEqual, rejects, throws } = require("node:assert");
 const { describe, it } = require("node:test");
 const http = require("node:http");
-const { Readable } = require("node:stream");
+const { getDefaultHighWaterMark, Readable } = require("node:stream");
 const { Upload, processRequest } = require("../..");
 const abortingMultipartRequest = require("../abortingMultipartRequest");
 const listen = require("../listen");
@@ -42,7 +42,7 @@ describe("processRequest", () => {
 
                 ok(stream instanceof Readable);
                 strictEqual(stream.readableEncoding, null);
-                strictEqual(stream.readableHighWaterMark, 65536);
+                strictEqual(stream.readableHighWaterMark, getDefaultHighWaterMark(false));
                 strictEqual(await streamToString(stream), "a");
             } catch (error) {
                 serverError = error;

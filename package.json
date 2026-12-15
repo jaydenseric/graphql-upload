@@ -40,7 +40,7 @@
   },
   "scripts": {
     "ci": "npm run lint && oxfmt --check && npm t",
-    "test": "node --test \"test/**/*.test.js\"",
+    "test": "node --test test/public/*.test.js",
     "lint": "oxlint --deny-warnings",
     "cov": "c8 npm test",
     "prepublishOnly": "npm test",
@@ -61,6 +61,6 @@
     "graphql": "0.13.1 - 17"
   },
   "engines": {
-    "node": ">=12"
+    "node": ">=18"
   }
 }
