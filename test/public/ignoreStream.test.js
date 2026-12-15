@@ -1,4 +1,5 @@
 const { doesNotThrow, strictEqual } = require("assert");
+const { describe, it } = require("node:test");
 const ignoreStream = require("../../public/ignore-stream");
 const CountReadableStream = require("../CountReadableStream");
 

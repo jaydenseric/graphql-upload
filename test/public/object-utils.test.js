@@ -1,4 +1,5 @@
 const { throws, strictEqual } = require("assert");
+const { describe, it } = require("node:test");
 const { deepSet } = require("../../public/object-utils");
 
 describe("object-utils", () => {

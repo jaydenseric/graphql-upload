@@ -1,6 +1,7 @@
 "use strict";
 
 const { ok, strictEqual, rejects } = require("assert");
+const { describe, it } = require("node:test");
 const { Readable } = require("stream");
 const { Upload, processRequest } = require("../..");
 const encodeFormData = require("../encodeFormData");

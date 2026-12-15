@@ -1,4 +1,5 @@
 const { ok, strictEqual, rejects, throws } = require("assert");
+const { describe, it } = require("node:test");
 const http = require("http");
 const { Readable } = require("stream");
 const { Upload, processRequest } = require("../..");

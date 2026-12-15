@@ -1,4 +1,5 @@
 const { deepStrictEqual, ok, strictEqual } = require("assert");
+const { describe, it } = require("node:test");
 const Koa = require("koa");
 const { graphqlUploadKoa, processRequest } = require("../..");
 const listen = require("../listen");

@@ -1,4 +1,5 @@
 const { ok, rejects, strictEqual } = require("assert");
+const { describe, it } = require("node:test");
 const { Upload } = require("../..");
 
 describe("Upload", () => {

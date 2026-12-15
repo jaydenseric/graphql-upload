@@ -1,4 +1,5 @@
 const { deepStrictEqual, ok, strictEqual } = require("assert");
+const { describe, it } = require("node:test");
 const express = require("express");
 const HttpError = require("../../public/HttpError");
 const { graphqlUploadExpress, processRequest } = require("../..");
