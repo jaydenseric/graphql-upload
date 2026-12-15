@@ -21,7 +21,7 @@ export interface GraphQLOperation {
 export function processRequest(
   request: IncomingMessage,
   response: ServerResponse,
-  uploadOptions?: UploadOptions
+  uploadOptions?: UploadOptions,
 ): Promise<GraphQLOperation | GraphQLOperation[]>;
 
 export const GraphQLUpload: GraphQLScalarType;
@@ -42,5 +42,5 @@ export class Upload {
 export function graphqlUploadExpress(uploadOptions?: UploadOptions): RequestHandler;
 
 export function graphqlUploadKoa<StateT = DefaultState, ContextT = DefaultContext>(
-  uploadOptions?: UploadOptions
+  uploadOptions?: UploadOptions,
 ): Middleware<StateT, ContextT>;

@@ -60,7 +60,7 @@ describe("processRequest", () => {
                 "operations",
                 JSON.stringify({
                     variables: { input: { docs: [{ type: "manual", file: null }] } },
-                })
+                }),
             );
             body.append("map", JSON.stringify({ 1: ["variables.input.docs.0.file"] }));
             body.append("1", new Blob(["a"], { type: "text/plain" }), "你好.txt");
@@ -384,7 +384,7 @@ describe("processRequest", () => {
                 JSON.stringify({
                     1: ["variables.files.0"],
                     2: ["variables.files.1"],
-                })
+                }),
             );
             body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
             body.append("2", new Blob(["b"], { type: "text/plain" }), "b.txt");
@@ -444,7 +444,7 @@ describe("processRequest", () => {
                 JSON.stringify({
                     1: ["variables.files.0"],
                     2: ["variables.files.1"],
-                })
+                }),
             );
             body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
             body.append("extraneous", new Blob(["c"], { type: "text/plain" }), "c.txt");
@@ -480,7 +480,7 @@ describe("processRequest", () => {
                         message: "File truncated as it exceeds the 2 byte size limit.",
                         status: 413,
                         expose: true,
-                    }
+                    },
                 );
 
                 ok(operation.variables.files[0] instanceof Upload);
@@ -514,7 +514,7 @@ describe("processRequest", () => {
                 JSON.stringify({
                     1: ["variables.files.0"],
                     2: ["variables.files.1"],
-                })
+                }),
             );
             body.append("1", new Blob(["aa"], { type: "text/plain" }), "a.txt");
             body.append("2", new Blob(["b"], { type: "text/plain" }), "b.txt");
@@ -626,7 +626,7 @@ describe("processRequest", () => {
                             message: "Request disconnected during file upload stream parsing.",
                             status: 499,
                             expose: true,
-                        }
+                        },
                     );
                 };
 
@@ -659,7 +659,7 @@ describe("processRequest", () => {
                 "operations",
                 JSON.stringify({
                     variables: { fileA: null, fileB: null, fileC: null },
-                })
+                }),
             );
             formData.append(
                 "map",
@@ -667,7 +667,7 @@ describe("processRequest", () => {
                     1: ["variables.fileA"],
                     2: ["variables.fileB"],
                     3: ["variables.fileC"],
-                })
+                }),
             );
             formData.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
             formData.append(
@@ -675,7 +675,7 @@ describe("processRequest", () => {
                 // Will arrive in multiple chunks as the TCP max packet size is 64000
                 // bytes and the default Node.js fs stream buffer is 65536 bytes.
                 new Blob([`${"b".repeat(70000)}${abortMarker}${"b".repeat(10)}`], { type: "text/plain" }),
-                "b.txt"
+                "b.txt",
             );
             formData.append("3", new Blob(["c"], { type: "text/plain" }), "c.txt");
 
@@ -784,7 +784,7 @@ describe("processRequest", () => {
                 "operations",
                 JSON.stringify({
                     variables: { fileA: null, fileB: null, fileC: null },
-                })
+                }),
             );
             formData.append(
                 "map",
@@ -792,7 +792,7 @@ describe("processRequest", () => {
                     1: ["variables.fileA"],
                     2: ["variables.fileB"],
                     3: ["variables.fileC"],
-                })
+                }),
             );
             formData.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
             formData.append(
@@ -800,7 +800,7 @@ describe("processRequest", () => {
                 // Will arrive in multiple chunks as the TCP max packet size is 64000
                 // bytes and the default Node.js fs stream buffer is 65536 bytes.
                 new Blob([`${"b".repeat(70000)}${abortMarker}${"b".repeat(10)}`], { type: "text/plain" }),
-                "b.txt"
+                "b.txt",
             );
             formData.append("3", new Blob(["c"], { type: "text/plain" }), "c.txt");
 
@@ -1023,7 +1023,7 @@ describe("processRequest", () => {
                 // Will arrive in multiple chunks as the TCP max packet size is 64000
                 // bytes and the default Node.js fs stream buffer is 65536 bytes.
                 new Blob(["a".repeat(70000)], { type: "text/plain" }),
-                "a.txt"
+                "a.txt",
             );
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });

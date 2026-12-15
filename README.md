@@ -85,7 +85,7 @@ express()
   .use(
     "/graphql",
     graphqlUploadExpress({ maxFileSize: 10000000, maxFiles: 10 }),
-    expressGraphql({ schema: require("./my-schema") })
+    expressGraphql({ schema: require("./my-schema") }),
   )
   .listen(3000);
 ```
