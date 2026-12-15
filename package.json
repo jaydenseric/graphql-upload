@@ -48,33 +48,18 @@
     "busboy": "^1.6.0"
   },
   "devDependencies": {
-    "eslint": "^7.1.0",
     "express": "^4.17.1",
     "graphql": "^17.1.0",
     "koa": "^2.12.0",
     "nyc": "^15.1.0",
+    "oxlint": "^1.98.0",
     "prettier": "^2.0.5"
   },
   "scripts": {
     "ci": "npm run lint && npm t",
     "test": "node --test \"test/**/*.test.js\"",
-    "lint": "eslint .",
+    "lint": "oxlint --deny-warnings",
     "cov": "nyc npm run test",
     "prepublishOnly": "npm test"
-  },
-  "eslintConfig": {
-    "env": {
-      "node": true,
-      "es6": true
-    },
-    "extends": "eslint:recommended",
-    "globals": {
-      "Atomics": "readonly",
-      "SharedArrayBuffer": "readonly"
-    },
-    "parserOptions": {
-      "ecmaVersion": 11
-    },
-    "rules": {}
   }
 }

@@ -139,7 +139,8 @@ module.exports = async function processRequest(
             reject(exitError);
 
             // If the error came from the parser, don’t cause it to be emitted again.
-            isParserError ? parser.destroy() : parser.destroy(exitError);
+            if (isParserError) parser.destroy();
+            else parser.destroy(exitError);
 
             if (lastFileStream && !lastFileStream.readableEnded && !lastFileStream.destroyed) {
                 lastFileStream.destroy(exitError);
@@ -171,7 +172,7 @@ module.exports = async function processRequest(
                 case "operations":
                     try {
                         operations = JSON.parse(value);
-                    } catch (error) {
+                    } catch {
                         return exit(`Invalid JSON in the 'operations' multipart field (${SPEC_URL}).`);
                     }
 
@@ -186,7 +187,7 @@ module.exports = async function processRequest(
                     let parsedMap;
                     try {
                         parsedMap = JSON.parse(value);
-                    } catch (error) {
+                    } catch {
                         return exit(`Invalid JSON in the 'map' multipart field (${SPEC_URL}).`);
                     }
 
@@ -215,7 +216,7 @@ module.exports = async function processRequest(
 
                             try {
                                 deepSet(operations, path, map.get(fieldName));
-                            } catch (error) {
+                            } catch {
                                 return exit(
                                     `Invalid object path for the 'map' multipart field entry key '${fieldName}' array index '${index}' value '${path}' (${SPEC_URL}).`
                                 );
