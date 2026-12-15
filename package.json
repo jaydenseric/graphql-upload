@@ -1,6 +1,6 @@
 {
   "name": "graphql-upload-minimal",
-  "version": "1.6.6",
+  "version": "1.7.0",
   "description": "Minimalistic and developer friendly middleware and an Upload scalar to add support for GraphQL multipart requests (file uploads via queries and mutations) to various Node.js GraphQL servers.",
   "license": "MIT",
   "types": "./public/index.d.ts",
