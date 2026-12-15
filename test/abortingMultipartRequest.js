@@ -1,5 +1,5 @@
 const http = require("http");
-const { Transform } = require("stream");
+const { Readable, Transform } = require("stream");
 
 /**
  * Sends a multipart request that deliberately aborts after a certain amount of
@@ -14,10 +14,13 @@ const { Transform } = require("stream");
  * @ignore
  */
 module.exports = function abortingMultipartRequest(url, formData, abortMarker, requestReceived) {
+    const encoded = new Response(formData);
+    const abortMarkerBuffer = Buffer.from(abortMarker, "utf8");
+
     return new Promise((resolve, reject) => {
         const request = http.request(url, {
             method: "POST",
-            headers: formData.getHeaders(),
+            headers: { "content-type": encoded.headers.get("content-type") },
         });
 
         request.on("error", (error) => {
@@ -31,8 +34,7 @@ module.exports = function abortingMultipartRequest(url, formData, abortMarker, r
             transform(chunk, encoding, callback) {
                 if (this._aborted) return;
 
-                const chunkString = chunk.toString("utf8");
-                const chunkAbortIndex = chunkString.indexOf(abortMarker);
+                const chunkAbortIndex = chunk.indexOf(abortMarkerBuffer);
 
                 // Check if the chunk has the abort marker character in it.
                 if (chunkAbortIndex !== -1) {
@@ -40,7 +42,7 @@ module.exports = function abortingMultipartRequest(url, formData, abortMarker, r
 
                     if (chunkAbortIndex !== 0)
                         // Send partial chunk before abort.
-                        callback(null, chunkString.substr(0, chunkAbortIndex));
+                        callback(null, chunk.subarray(0, chunkAbortIndex));
 
                     // Abort the request after it has been received by the server request
                     // handler, or else Node.js won't run the handler.
@@ -53,6 +55,6 @@ module.exports = function abortingMultipartRequest(url, formData, abortMarker, r
             },
         });
 
-        formData.pipe(transform).pipe(request);
+        Readable.fromWeb(encoded.body).pipe(transform).pipe(request);
     });
 };

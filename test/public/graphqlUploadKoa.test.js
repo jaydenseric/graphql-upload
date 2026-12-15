@@ -1,7 +1,5 @@
 const { deepStrictEqual, ok, strictEqual } = require("assert");
-const FormData = require("form-data");
 const Koa = require("koa");
-const fetch = require("node-fetch");
 const { graphqlUploadKoa, processRequest } = require("../..");
 const listen = require("../listen");
 
@@ -42,7 +40,7 @@ describe("graphqlUploadKoa", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -79,7 +77,7 @@ describe("graphqlUploadKoa", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -124,7 +122,7 @@ describe("graphqlUploadKoa", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -163,7 +161,7 @@ describe("graphqlUploadKoa", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 

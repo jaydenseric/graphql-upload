@@ -2,8 +2,8 @@
 
 const { ok, strictEqual, rejects } = require("assert");
 const { Readable } = require("stream");
-const FormData = require("form-data");
 const { Upload, processRequest } = require("../..");
+const encodeFormData = require("../encodeFormData");
 const streamToString = require("../streamToString");
 
 describe("processRequest serverless", () => {
@@ -155,12 +155,13 @@ describe("processRequest serverless", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             // Create a fake Lambda event
+            const encoded = await encodeFormData(body);
             const event = {
-                body: body.getBuffer().toString(),
-                headers: body.getHeaders(),
+                body: encoded.body.toString(),
+                headers: encoded.headers,
             };
 
             const operation = await processRequest(event, null, {
@@ -188,12 +189,13 @@ describe("processRequest serverless", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             // Create a fake request
+            const encoded = await encodeFormData(body);
             const event = {
-                rawBody: body.getBuffer(),
-                headers: body.getHeaders(),
+                rawBody: encoded.body,
+                headers: encoded.headers,
             };
 
             const operation = await processRequest(event, null, {
@@ -221,12 +223,13 @@ describe("processRequest serverless", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             // Create a fake request
+            const encoded = await encodeFormData(body);
             const req = {
-                body: body.getBuffer(),
-                headers: body.getHeaders(),
+                body: encoded.body,
+                headers: encoded.headers,
             };
             const context = { req };
 
@@ -255,12 +258,13 @@ describe("processRequest serverless", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             // Create a fake request
+            const encoded = await encodeFormData(body);
             const req = {
-                body: body.getBuffer(),
-                headers: body.getHeaders(),
+                body: encoded.body,
+                headers: encoded.headers,
             };
             const context = {};
 

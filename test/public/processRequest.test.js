@@ -1,8 +1,6 @@
 const { ok, strictEqual, rejects, throws } = require("assert");
 const http = require("http");
-const FormData = require("form-data");
 const { Readable } = require("stream");
-const fetch = require("node-fetch");
 const { Upload, processRequest } = require("../..");
 const abortingMultipartRequest = require("../abortingMultipartRequest");
 const listen = require("../listen");
@@ -64,7 +62,7 @@ describe("processRequest", () => {
                 })
             );
             body.append("map", JSON.stringify({ 1: ["variables.input.docs.0.file"] }));
-            body.append("1", "a", { filename: "你好.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "你好.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -110,7 +108,7 @@ describe("processRequest", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -168,8 +166,8 @@ describe("processRequest", () => {
 
             body.append("operations", JSON.stringify([{ variables: { file: null } }, { variables: { file: null } }]));
             body.append("map", JSON.stringify({ 1: ["0.variables.file"], 2: ["1.variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
-            body.append("2", "b", { filename: "b.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
+            body.append("2", new Blob(["b"], { type: "text/plain" }), "b.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -226,7 +224,7 @@ describe("processRequest", () => {
 
             body.append("operations", JSON.stringify({ variables: { files: [null, null] } }));
             body.append("map", JSON.stringify({ 1: ["variables.files.0", "variables.files.1"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -263,8 +261,8 @@ describe("processRequest", () => {
 
             body.append("operations", JSON.stringify({ variables: { fileA: null, fileB: null } }));
             body.append("map", JSON.stringify({ 1: ["variables.fileA"], 2: ["variables.fileB"] }));
-            body.append("1", "a", { filename: "a.txt" });
-            body.append("2", "b", { filename: "b.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
+            body.append("2", new Blob(["b"], { type: "text/plain" }), "b.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -308,8 +306,8 @@ describe("processRequest", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
-            body.append("2", "b", { filename: "b.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
+            body.append("2", new Blob(["b"], { type: "text/plain" }), "b.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -387,8 +385,8 @@ describe("processRequest", () => {
                     2: ["variables.files.1"],
                 })
             );
-            body.append("1", "a", { filename: "a.txt" });
-            body.append("2", "b", { filename: "b.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
+            body.append("2", new Blob(["b"], { type: "text/plain" }), "b.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -447,9 +445,9 @@ describe("processRequest", () => {
                     2: ["variables.files.1"],
                 })
             );
-            body.append("1", "a", { filename: "a.txt" });
-            body.append("extraneous", "c", { filename: "c.txt" });
-            body.append("2", "b", { filename: "b.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
+            body.append("extraneous", new Blob(["c"], { type: "text/plain" }), "c.txt");
+            body.append("2", new Blob(["b"], { type: "text/plain" }), "b.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -517,8 +515,8 @@ describe("processRequest", () => {
                     2: ["variables.files.1"],
                 })
             );
-            body.append("1", "aa", { filename: "a.txt" });
-            body.append("2", "b", { filename: "b.txt" });
+            body.append("1", new Blob(["aa"], { type: "text/plain" }), "a.txt");
+            body.append("2", new Blob(["b"], { type: "text/plain" }), "b.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -553,7 +551,7 @@ describe("processRequest", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -670,15 +668,15 @@ describe("processRequest", () => {
                     3: ["variables.fileC"],
                 })
             );
-            formData.append("1", "a", { filename: "a.txt" });
+            formData.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
             formData.append(
                 "2",
                 // Will arrive in multiple chunks as the TCP max packet size is 64000
                 // bytes and the default Node.js fs stream buffer is 65536 bytes.
-                `${"b".repeat(70000)}${abortMarker}${"b".repeat(10)}`,
-                { filename: "b.txt" }
+                new Blob([`${"b".repeat(70000)}${abortMarker}${"b".repeat(10)}`], { type: "text/plain" }),
+                "b.txt"
             );
-            formData.append("3", "c", { filename: "c.txt" });
+            formData.append("3", new Blob(["c"], { type: "text/plain" }), "c.txt");
 
             await abortingMultipartRequest(`http://localhost:${port}`, formData, abortMarker, requestReceived);
 
@@ -795,15 +793,15 @@ describe("processRequest", () => {
                     3: ["variables.fileC"],
                 })
             );
-            formData.append("1", "a", { filename: "a.txt" });
+            formData.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
             formData.append(
                 "2",
                 // Will arrive in multiple chunks as the TCP max packet size is 64000
                 // bytes and the default Node.js fs stream buffer is 65536 bytes.
-                `${"b".repeat(70000)}${abortMarker}${"b".repeat(10)}`,
-                { filename: "b.txt" }
+                new Blob([`${"b".repeat(70000)}${abortMarker}${"b".repeat(10)}`], { type: "text/plain" }),
+                "b.txt"
             );
-            formData.append("3", "c", { filename: "c.txt" });
+            formData.append("3", new Blob(["c"], { type: "text/plain" }), "c.txt");
 
             await abortingMultipartRequest(`http://localhost:${port}`, formData, abortMarker, requestReceived);
 
@@ -841,7 +839,7 @@ describe("processRequest", () => {
 
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
             body.append("operations", JSON.stringify({ variables: { file: null } }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -876,7 +874,7 @@ describe("processRequest", () => {
             const body = new FormData();
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
@@ -983,7 +981,7 @@ describe("processRequest", () => {
 
             body.append("operations", "{ x }");
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -1023,8 +1021,8 @@ describe("processRequest", () => {
                 "1",
                 // Will arrive in multiple chunks as the TCP max packet size is 64000
                 // bytes and the default Node.js fs stream buffer is 65536 bytes.
-                "a".repeat(70000),
-                { filename: "a.txt" }
+                new Blob(["a".repeat(70000)], { type: "text/plain" }),
+                "a.txt"
             );
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
@@ -1061,7 +1059,7 @@ describe("processRequest", () => {
 
             body.append("operations", "null");
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -1097,7 +1095,7 @@ describe("processRequest", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", "{ x }");
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -1133,7 +1131,7 @@ describe("processRequest", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", "null");
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -1169,7 +1167,7 @@ describe("processRequest", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: null }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -1205,7 +1203,7 @@ describe("processRequest", () => {
 
             body.append("operations", JSON.stringify({ variables: { file: null } }));
             body.append("map", JSON.stringify({ 1: [null] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
@@ -1241,7 +1239,7 @@ describe("processRequest", () => {
 
             body.append("operations", JSON.stringify({ variables: "" }));
             body.append("map", JSON.stringify({ 1: ["variables.file"] }));
-            body.append("1", "a", { filename: "a.txt" });
+            body.append("1", new Blob(["a"], { type: "text/plain" }), "a.txt");
 
             await fetch(`http://localhost:${port}`, { method: "POST", body });
 
