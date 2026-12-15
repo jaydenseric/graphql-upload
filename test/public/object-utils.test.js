@@ -1,4 +1,4 @@
-const { throws, strictEqual } = require("assert");
+const { throws, strictEqual } = require("node:assert");
 const { describe, it } = require("node:test");
 const { deepSet } = require("../../public/object-utils");
 

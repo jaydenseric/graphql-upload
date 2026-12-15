@@ -1,7 +1,7 @@
-const { ok, strictEqual, rejects, throws } = require("assert");
+const { ok, strictEqual, rejects, throws } = require("node:assert");
 const { describe, it } = require("node:test");
-const http = require("http");
-const { Readable } = require("stream");
+const http = require("node:http");
+const { Readable } = require("node:stream");
 const { Upload, processRequest } = require("../..");
 const abortingMultipartRequest = require("../abortingMultipartRequest");
 const listen = require("../listen");

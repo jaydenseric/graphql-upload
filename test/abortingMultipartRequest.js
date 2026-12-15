@@ -1,5 +1,5 @@
-const http = require("http");
-const { Readable, Transform } = require("stream");
+const http = require("node:http");
+const { Readable, Transform } = require("node:stream");
 
 /**
  * Sends a multipart request that deliberately aborts after a certain amount of

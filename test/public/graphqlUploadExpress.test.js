@@ -1,4 +1,4 @@
-const { deepStrictEqual, ok, strictEqual } = require("assert");
+const { deepStrictEqual, ok, strictEqual } = require("node:assert");
 const { describe, it } = require("node:test");
 const express = require("express");
 const HttpError = require("../../public/HttpError");

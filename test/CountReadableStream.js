@@ -1,4 +1,4 @@
-const { Readable } = require("stream");
+const { Readable } = require("node:stream");
 
 /**
  * A count readable stream, for testing purposes.

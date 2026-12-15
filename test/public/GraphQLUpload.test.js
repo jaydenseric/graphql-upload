@@ -1,4 +1,4 @@
-const { doesNotThrow, throws } = require("assert");
+const { doesNotThrow, throws } = require("node:assert");
 const { describe, it } = require("node:test");
 const { parseValue } = require("graphql");
 const { GraphQLUpload, Upload } = require("../..");

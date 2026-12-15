@@ -1,6 +1,6 @@
-import type { IncomingMessage, ServerResponse } from "http";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import type { GraphQLScalarType } from "graphql";
-import type { ReadStream } from "fs";
+import type { ReadStream } from "node:fs";
 
 import type { RequestHandler } from "express";
 import type { DefaultContext, DefaultState, Middleware } from "koa";
