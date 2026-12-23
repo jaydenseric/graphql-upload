@@ -336,6 +336,45 @@ suite(
       }
     });
 
+    test("A multipart request without a boundary.", async () => {
+      /** @type {unknown} */
+      let expressError;
+
+      const server = createServer(
+        express()
+          .use(graphqlUploadExpress())
+          .use(
+            /** @type {ErrorRequestHandler} */ (
+              (error, _request, response, next) => {
+                expressError = error;
+
+                // Sending a response here prevents the default Express error
+                // handler from running, which would undesirably (in this case)
+                // display the error in the console.
+                if (response.headersSent) next(error);
+                else response.status(500).send();
+              }
+            ),
+          ),
+      );
+
+      const url = await listen(server);
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "multipart/form-data" },
+          body: "a",
+        });
+
+        strictEqual(response.status, 500);
+        ok(expressError instanceof Error);
+        strictEqual(expressError.message, "Multipart: Boundary not found");
+      } finally {
+        await serverClose(server);
+      }
+    });
+
     test("An aborted multipart request.", async () => {
       let serverError;
 

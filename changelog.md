@@ -1,5 +1,11 @@
 # graphql-upload changelog
 
+## Next
+
+### Patch
+
+- Fixed the function `processRequest` not consuming the request when the multipart parser can’t be created (e.g. the request `Content-Type` header is missing the multipart boundary), which caused the middleware created by the functions `graphqlUploadExpress` and `graphqlUploadKoa` to never respond.
+
 ## 18.0.3
 
 ### Patch

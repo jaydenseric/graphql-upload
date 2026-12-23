@@ -3,6 +3,7 @@
 /**
  * @import { IncomingMessage, ServerResponse } from "node:http"
  * @import { Readable } from "node:stream"
+ * @import { Busboy } from "busboy"
  * @import { ReadStreamOptions } from "fs-capacitor"
  * @import { ObjectPathBound } from "object-path"
  * @import GraphQLUpload from "./GraphQLUpload.mjs"
@@ -61,16 +62,28 @@ export default function processRequest(
     /** @type {Map<string, Upload>} */
     let map;
 
-    const parser = busboy({
-      headers: request.headers,
-      defParamCharset: "utf8",
-      limits: {
-        fieldSize: maxFieldSize,
-        fields: 2, // Only operations and map.
-        fileSize: maxFileSize,
-        files: maxFiles,
-      },
-    });
+    /** @type {Busboy} */
+    let parser;
+
+    try {
+      parser = busboy({
+        headers: request.headers,
+        defParamCharset: "utf8",
+        limits: {
+          fieldSize: maxFieldSize,
+          fields: 2, // Only operations and map.
+          fileSize: maxFileSize,
+          files: maxFiles,
+        },
+      });
+    } catch (error) {
+      // The request `Content-Type` header is unusable, e.g. the multipart
+      // boundary is missing. Waste the request so it can finish, as the
+      // middleware wait for that before responding.
+      request.resume();
+
+      return reject(error);
+    }
 
     /**
      * Exits request processing with an error. Successive calls have no effect.
