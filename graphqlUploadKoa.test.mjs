@@ -248,6 +248,36 @@ suite(
       }
     });
 
+    test("A multipart request without a boundary.", async () => {
+      /** @type {unknown} */
+      let koaError;
+
+      const server = createServer(
+        new Koa()
+          .on("error", (error) => {
+            koaError = error;
+          })
+          .use(graphqlUploadKoa())
+          .callback(),
+      );
+
+      const url = await listen(server);
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "multipart/form-data" },
+          body: "a",
+        });
+
+        strictEqual(response.status, 500);
+        ok(koaError instanceof Error);
+        strictEqual(koaError.message, "Multipart: Boundary not found");
+      } finally {
+        await serverClose(server);
+      }
+    });
+
     test("An aborted multipart request.", async () => {
       let serverError;
 
